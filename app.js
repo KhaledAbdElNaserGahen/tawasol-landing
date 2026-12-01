@@ -32,14 +32,14 @@
   function add(m){var d=document.createElement('div');d.className='m '+m.c;d.innerHTML=(m.s?'<small>'+m.s+'</small>':'')+m.t;box.appendChild(d);while(box.children.length>5)box.removeChild(box.firstChild);if(m.c==='v')prev.textContent=m.t}
   function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
   async function run(){
-    if(reduce||location.search.indexOf('still=1')>-1){script.forEach(add);return}
+    script.forEach(add);
+    if(reduce||location.search.indexOf('still=1')>-1)return;
+    var i=0;
+    await wait(3500);
     for(;;){
-      box.innerHTML='';
-      for(var i=0;i<script.length;i++){var m=script[i];
-        if(m.typing||m.c==='b'){var t=document.createElement('div');t.className='m t';t.innerHTML='<i></i><i></i><i></i>';box.appendChild(t);await wait(1100);box.removeChild(t)}
-        else if(i>0)await wait(900);
-        add(m);await wait(1300)}
-      await wait(3500)}
+      var m=script[i%script.length];i++;
+      if(m.c==='b'){var t=document.createElement('div');t.className='m t';t.innerHTML='<i></i><i></i><i></i>';box.appendChild(t);await wait(1100);box.removeChild(t)}
+      add(m);await wait(2600)}
   }
   run();
 })();
